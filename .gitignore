@@ -1,0 +1,52 @@
+# Node & package managers
+node_modules/
+npm-debug.log*
+yarn-error.log
+package-lock.json
+
+# React Native / Metro / Build outputs
+.expo/
+.expo-shared/
+build/
+android/app/build/
+ios/build/
+
+# iOS
+Pods/
+ios/DerivedData/
+ios/**/*.xcuserstate
+ios/**/*.xcuserdata/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Android
+.gradle/
+**/local.properties
+android/app/debug.keystore
+android/app/*.jks
+
+# Firebase configs (provide locally)
+android/app/google-services.json
+ios/GoogleService-Info.plist
+
+# Env / secrets
+.env
+.env.*
+*.keystore
+*.p12
+*.mobileprovision
+
+# OS / IDE
+.DS_Store
+*.iml
+.idea/
+.vscode/
+
+# Tests / Coverage
+coverage/

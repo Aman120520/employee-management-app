@@ -1,0 +1,9 @@
+{
+  "_comment": "Copy to google-services.json with your Firebase Android config before building.",
+  "project_info": {
+    "project_number": "YOUR_PROJECT_NUMBER",
+    "project_id": "YOUR_PROJECT_ID"
+  }
+}
+
+

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>COMMENT</key>
+  <string>Copy to GoogleService-Info.plist with your Firebase iOS config before building.</string>
+  <key>GOOGLE_APP_ID</key>
+  <string>YOUR_IOS_GOOGLE_APP_ID</string>
+  <key>GCM_SENDER_ID</key>
+  <string>YOUR_GCM_SENDER_ID</string>
+</dict>
+</plist>
+
+
