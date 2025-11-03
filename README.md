@@ -1,86 +1,94 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+## Safeside — Employee Management App (React Native)
 
-# Getting Started
+Modern employee self‑service app built with React Native 0.76.5 and React 18. It includes authentication (Google, Apple), profile and inbox, time off requests and balances, pay slip viewing/downloading, document viewer, and an organized, production‑ready architecture with Redux Toolkit.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+### Key Features
 
-## Step 1: Start the Metro Server
+- **Authentication**: Email/phone flows, Google Sign‑In, Apple Sign‑In (iOS)
+- **Home dashboard**: Quick links, announcements, shortcuts
+- **Employee management**: Employees list and modal UI components
+- **Time off**: Request time off, view balances and history
+- **Pay slips**: View sections (earnings/deductions) and download PDF
+- **Documents**: In‑app PDF viewer and document picker
+- **Inbox & Profile**: Basic messaging/navigation and profile screen
+- **Polished UI**: Custom fonts (Inter), responsive helpers, reusable components
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+### Tech Stack
 
-To start Metro, run the following command from the _root_ of your React Native project:
+- React Native 0.76.5, React 18
+- Navigation: `@react-navigation/*` (stack, bottom-tabs, material-top-tabs)
+- State: Redux Toolkit, Redux Thunk, React Redux
+- Native modules: Firebase (app, messaging, crashlytics), Google Sign-In, Apple Auth
+- UI/UX: Reanimated, Gesture Handler, Safe Area, Linear Gradient, Tab View
+- Files: Document Picker, File Viewer, PDF viewer, Blob util
+- Tooling: TypeScript config, ESLint/Prettier, Jest/RTL
+
+---
+
+## Project Structure
+
+```
+App/
+  Actions/              # Redux action creators
+  Assets/               # Images, fonts, illustrations
+  Components/           # Reusable UI components (dialogs, inputs, modals)
+  Helpers/              # Dialog, Navigation, Social login, Utilities
+  Navigators/           # Stack/Tab navigators
+  Network/              # Api client and constants
+  Reducer/              # Redux slices/reducers and root reducer
+  Resources/            # Colors, Fonts, Images, Strings, sizing helpers
+  Screens/              # Feature screens (Auth, Home, Employee, Inbox, Profile)
+  Store/                # Redux store configuration
+android/                # Android app project
+ios/                    # iOS app project
+```
+
+---
+
+## Getting Started
+
+1) Prerequisites
+
+- Node.js ≥ 18, Watchman (macOS), Xcode (iOS) and/or Android Studio
+- Follow React Native official environment setup (CLI): `https://reactnative.dev/docs/environment-setup`
+
+2) Install dependencies
 
 ```bash
-# using npm
-npm start
+npm install
+# or
+yarn
+```
 
-# OR using Yarn
+3) iOS pods
+
+```bash
+cd ios && pod install && cd ..
+```
+
+4) Start Metro
+
+```bash
+npm start
+# or
 yarn start
 ```
 
-## Step 2: Start your Application
-
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
-
-### For Android
+5) Run the app
 
 ```bash
-# using npm
+# Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### For iOS
-
-```bash
-# using npm
+# iOS
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
+---
 
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
+## Required Configuration (redactions and placeholders)
 
-## Step 3: Modifying your App
-
-Now that you have successfully run the app, let's modify it.
-
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
-
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
-
-## Sample Code Redactions and Setup
-
-This repository is a sanitized sample of the original app. Sensitive files and values have been removed or replaced with placeholders so it is safe to share.
+This repository is sanitized. Provide your own configs to run fully.
 
 What was removed/redacted:
 
@@ -89,17 +97,89 @@ What was removed/redacted:
 - Google Sign-In client identifiers in iOS URL schemes and JS config.
 - Hardcoded API endpoints replaced with a placeholder.
 
-What you must provide to run:
+What you must provide:
 
-- Android Firebase config: copy your file to `android/app/google-services.json` from `android/app/google-services.example.json`.
-- iOS Firebase config: copy your file to `ios/GoogleService-Info.plist` from `ios/GoogleService-Info.example.plist`.
+- Android Firebase: copy `android/app/google-services.example.json` → `android/app/google-services.json` and fill with your values
+- iOS Firebase: copy `ios/GoogleService-Info.example.plist` → `ios/GoogleService-Info.plist` and fill
 - Google Sign-In:
-  - Set iOS URL scheme in `ios/Safeside/Info.plist` under `CFBundleURLTypes` to your client ID.
-  - Set `webClientId` in `App/Helpers/SocialLoginHelper.js` to your OAuth Web Client ID.
-- API base URL: set `BASE_URl` in `App/Network/Api.js` to your backend endpoint.
-- Android signing: configure your own release keystore locally if producing a release build.
+  - iOS: set URL scheme in `ios/Safeside/Info.plist` (`CFBundleURLTypes`) to your iOS client ID
+  - JS: set `webClientId` in `App/Helpers/SocialLoginHelper.js`
+- API base URL: set `BASE_URl` in `App/Network/Api.js` to your backend endpoint
+- Android signing: configure your own release keystore locally (for release builds)
 
 Notes:
 
-- Firebase Gradle plugins are commented out; re-enable in `android/app/build.gradle` and `android/build.gradle` after adding configs.
-- Do not commit real keys, secrets, or keystores to version control.
+- Firebase Gradle plugins may be commented; re-enable in `android/app/build.gradle` and `android/build.gradle` after adding configs.
+- Never commit real keys/secrets/keystores.
+
+---
+
+## Scripts
+
+```json
+{
+  "start": "react-native start",
+  "android": "react-native run-android",
+  "ios": "react-native run-ios",
+  "test": "jest",
+  "lint": "eslint ."
+}
+```
+
+Common usage:
+
+- `npm start` — start Metro bundler
+- `npm run android` — build and run on Android emulator/device
+- `npm run ios` — build and run on iOS simulator/device
+- `npm test` — run Jest tests
+- `npm run lint` — run ESLint
+
+---
+
+## Fonts & Assets
+
+Custom fonts are under `App/Assets/Fonts` (Inter family). If fonts fail to render on a fresh clone, run:
+
+```bash
+npx react-native-asset
+```
+
+Images live under `App/Assets/*` and are organized by feature.
+
+---
+
+## Platform Notes
+
+### iOS
+
+- Run `cd ios && pod install` after dependency changes
+- Enable Apple Sign‑In capability in Xcode if using Apple auth
+- Add Google URL scheme (client ID) to `Info.plist`
+
+### Android
+
+- Place `google-services.json` under `android/app/`
+- Ensure `minSdkVersion/compileSdkVersion` align with your Android SDK
+- If using release builds, configure signing in `android/app/build.gradle`
+
+---
+
+## Testing
+
+- Jest is configured. Add tests under `__tests__/`
+- Example script: `npm test`
+
+---
+
+## Troubleshooting
+
+- Clear Metro cache: `npm start -- --reset-cache`
+- Android build issues: `cd android && ./gradlew clean`
+- iOS pod issues: `cd ios && pod repo update && pod install`
+- Reanimated/Gesture handler: rebuild native app after installing/upgrading
+
+---
+
+## License
+
+This project is provided for demonstration purposes. Add your preferred license file if distributing.
